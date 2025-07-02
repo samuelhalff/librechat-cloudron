@@ -2,32 +2,12 @@
 
 set -eu
 
-# Email Configuration
-export EMAIL_HOST="${CLOUDRON_MAIL_SMTP_SERVER}"
-export EMAIL_PORT="${CLOUDRON_MAIL_SMTP_PORT}"
-export EMAIL_USERNAME="${CLOUDRON_MAIL_SMTP_USERNAME}"
-export EMAIL_PASSWORD="${CLOUDRON_MAIL_SMTP_PASSWORD}"
-export EMAIL_FROM="${CLOUDRON_MAIL_FROM}"
-export EMAIL_FROM_NAME="LibreChat"
-export EMAIL_ENCRYPTION="TLS"
+echo "==> Creating directories"
+mkdir -p /app/data/{public,logs,uploads/temp,config,data,meili_data} /run/librechat /run/meili_data
 
-# OpenID Connect Settings
-export OPENID_ISSUER="${CLOUDRON_OIDC_ISSUER}/.well-known/openid-configuration"
-export OPENID_CLIENT_ID=${CLOUDRON_OIDC_CLIENT_ID}
-export OPENID_CLIENT_SECRET=${CLOUDRON_OIDC_CLIENT_SECRET}
-export OPENID_SESSION_SECRET=$(hexdump -n 32 -v -e '/1 "%02x"' /dev/urandom)
-export OPENID_SCOPE="openid profile email"
-export OPENID_CALLBACK_URL="/oauth/openid/callback"
-export OPENID_BUTTON_LABEL="Login with Cloudron"
-
-# Create persistent data directories
-mkdir -p /app/data/public
-mkdir -p /app/data/logs
-mkdir -p /app/data/uploads/temp
-mkdir -p /app/data/config
-mkdir -p /app/data/data
-mkdir -p /app/data/meili_data
-
+# If first run, generate config
+if [[ ! -f /app/data/env ]]; then cp /app/pkg/default.env /app/data/env; fi
+if [[ ! -f /app/data/librechat.yaml ]]; then touch /app/data/librechat.yaml; fi
 
 # If first run, generate secrets
 if [[ ! -f /app/data/secrets.env ]]; then
@@ -45,42 +25,66 @@ if [[ ! -f /app/data/secrets.env ]]; then
     MEILI_MASTER_KEY=$(hexdump -n 32 -v -e '/1 "%02x"' /dev/urandom)
 
     cat > /app/data/secrets.env <<EOL
-export JWT_SECRET=${JWT_SECRET}
-export JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
-export CREDS_KEY=${CREDS_KEY}
-export CREDS_IV=${CREDS_IV}
-export MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
+
+JWT_SECRET=${JWT_SECRET}
+JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+CREDS_KEY=${CREDS_KEY}
+CREDS_IV=${CREDS_IV}
+MEILI_MASTER_KEY=${MEILI_MASTER_KEY}
+
 EOL
 fi
-source /app/data/secrets.env
 
-# If first run, generate config
-if [[ ! -f /app/data/.env ]]; then cp /app/code/.env /app/data/.env; fi
-source /app/data/.env
-if [[ ! -f /app/data/librechat.yaml ]]; then touch /app/data/librechat.yaml; fi
+cat > /run/librechat/env <<EOF
+HOST="0.0.0.0"
+PORT="3080"
+DOMAIN_CLIENT="https://${CLOUDRON_APP_DOMAIN}"
+DOMAIN_SERVER="https://${CLOUDRON_APP_DOMAIN}"
 
+MONGO_URI="mongodb://${CLOUDRON_MONGODB_USERNAME}:${CLOUDRON_MONGODB_PASSWORD}@${CLOUDRON_MONGODB_HOST}:${CLOUDRON_MONGODB_PORT}/${CLOUDRON_MONGODB_DATABASE}"
 
-# Setup environment variables
-export HOST="0.0.0.0"
-export PORT="3080"
-export APP_TITLE="LibreChat"
-export DOMAIN_CLIENT="https://${CLOUDRON_APP_DOMAIN}"
-export DOMAIN_SERVER="https://${CLOUDRON_APP_DOMAIN}"
+DATABASE_URL="postgresql://${CLOUDRON_POSTGRESQL_USERNAME}:${CLOUDRON_POSTGRESQL_PASSWORD}@${CLOUDRON_POSTGRESQL_HOST}:${CLOUDRON_POSTGRESQL_PORT}/${CLOUDRON_POSTGRESQL_DATABASE}"
 
-# Database connections
-export MONGO_URI="mongodb://${CLOUDRON_MONGODB_USERNAME}:${CLOUDRON_MONGODB_PASSWORD}@${CLOUDRON_MONGODB_HOST}:${CLOUDRON_MONGODB_PORT}/${CLOUDRON_MONGODB_DATABASE}"
-export DATABASE_URL="postgresql://${CLOUDRON_POSTGRESQL_USERNAME}:${CLOUDRON_POSTGRESQL_PASSWORD}@${CLOUDRON_POSTGRESQL_HOST}:${CLOUDRON_POSTGRESQL_PORT}/${CLOUDRON_POSTGRESQL_DATABASE}"
+SEARCH=true
+MEILI_HOST="http://localhost:7700"
+MEILI_NO_ANALYTICS=true
 
-# MeiliSearch configuration
-export SEARCH=true
-export MEILI_HOST="http://localhost:7700"
-export MEILI_NO_ANALYTICS=true
+EOF
+cat /app/data/secrets.env >> /run/librechat/env
 
+# SMTP Configuration
+cat >> /run/librechat/env <<EOF
 
-# Change ownership of data directories
-chown -R cloudron:cloudron /app/data
-chown -R cloudron:cloudron /run/temp
-chown -R cloudron:cloudron /run/meili_data
+EMAIL_HOST="${CLOUDRON_MAIL_SMTP_SERVER}"
+EMAIL_PORT="${CLOUDRON_MAIL_SMTP_PORT}"
+EMAIL_USERNAME="${CLOUDRON_MAIL_SMTP_USERNAME}"
+EMAIL_PASSWORD="${CLOUDRON_MAIL_SMTP_PASSWORD}"
+EMAIL_FROM="${CLOUDRON_MAIL_FROM}"
+EMAIL_FROM_NAME="${CLOUDRON_MAIL_FROM_DISPLAY_NAME:-LibreChat}"
+EMAIL_ENCRYPTION="TLS"
+
+EOF
+
+# OpenID Connect Settings
+if [[ -n ${CLOUDRON_OIDC_ISSUER:-} ]]; then
+    cat >> /run/librechat/env <<EOF
+
+OPENID_ISSUER="${CLOUDRON_OIDC_DISCOVERY_URL}"
+OPENID_CLIENT_ID=${CLOUDRON_OIDC_CLIENT_ID}
+OPENID_CLIENT_SECRET=${CLOUDRON_OIDC_CLIENT_SECRET}
+OPENID_SESSION_SECRET=$(hexdump -n 32 -v -e '/1 "%02x"' /dev/urandom)
+OPENID_SCOPE="openid profile email"
+OPENID_CALLBACK_URL="/oauth/openid/callback"
+OPENID_BUTTON_LABEL="Login with ${CLOUDRON_OIDC_PROVIDER_NAME:-Cloudron}"
+
+EOF
+fi
+
+cat /app/data/env >> /run/librechat/env
+set -o allexport && source /run/librechat/env && set +o allexport
+
+echo "==> Changing permissions"
+chown -R cloudron:cloudron /app/data /run/librechat /run/meili_data
 
 echo "==> Starting LibreChat"
 exec /usr/bin/supervisord --configuration /etc/supervisor/supervisord.conf --nodaemon -i LibreChat

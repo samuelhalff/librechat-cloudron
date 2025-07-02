@@ -13,4 +13,3 @@ Features:
 - Custom instructions
 - Multiple conversation modes
 
-This Cloudron app packages LibreChat with all its dependencies including MeiliSearch for search functionality and PostgreSQL with pgvector for RAG capabilities.

@@ -1,9 +1,11 @@
 {
-  "id": "com.librechat.cloudronapp",
-  "version": "0.7.8",
+  "id": "ai.librechat.cloudronapp",
+  "version": "0.1.0",
   "title": "LibreChat",
+  "upstreamVersion": "0.7.8",
   "author": "Danny Avila <info@librechat.ai>",
   "description": "file://DESCRIPTION.md",
+  "changelog": "file://CHANGELOG.md",
   "tagline": "Enhanced ChatGPT-compatible interface with AI model switching",
   "website": "https://github.com/danny-avila/LibreChat",
   "documentationUrl": "https://www.librechat.ai/docs",
@@ -16,12 +18,26 @@
     "oidc": {
       "loginRedirectUri": "/oauth/openid/callback"
     },
-    "sendmail": {}
+    "sendmail": {
+      "supportsDisplayName": true
+    }
   },
+  "checklist": {
+    "register-admin": {
+        "message": "On the first visit, register yourself as an admin user."
+    },
+    "disable-registration": {
+      "message": "Disable registration, if required, to prevent misuse."
+    },
+    "set-api-keys": {
+        "message": "To complete the installation, set your API keys in /app/data/env file."
+    }
+  },
+  "optionalSso": true,
   "manifestVersion": 2,
   "memoryLimit": 1073741824,
-  "minBoxVersion": "7.2.0",
+  "minBoxVersion": "8.1.0",
   "tags": ["ai", "chat", "gpt"],
   "icon": "logo.png",
-  "postInstallMessage": "To complete the installation, provide you API keys in the .env file. Check also librechat.yaml - https://www.librechat.ai/docs/configuration/librechat_yaml"
+  "postInstallMessage": "file://POSTINSTALL.md"
 }
