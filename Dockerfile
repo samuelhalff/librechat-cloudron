@@ -9,9 +9,9 @@ RUN mkdir -p /app/code/librechat
 WORKDIR /app/code/librechat
 
 # renovate: datasource=github-releases depName=danny-avila/LibreChat versioning=semver extractVersion=^v(?<version>[^-]+)$
-ARG LIBRECHAT_VERSION=v0.7.7
+ARG LIBRECHAT_VERSION=0.7.7
 
-RUN curl -L "https://github.com/danny-avila/LibreChat/archive/refs/tags/${LIBRECHAT_VERSION}.tar.gz" | tar -xz -C /app/code/librechat --strip-components 1 -f -
+RUN curl -L "https://github.com/danny-avila/LibreChat/archive/refs/tags/v${LIBRECHAT_VERSION}.tar.gz" | tar -xz -C /app/code/librechat --strip-components 1 -f -
 
 ENV NODE_OPTIONS="--max-old-space-size=2048"
 RUN npm install --no-audit && \
