@@ -2,7 +2,7 @@
   "id": "ai.librechat.cloudronapp",
   "version": "0.1.0",
   "title": "LibreChat",
-  "upstreamVersion": "0.7.8",
+  "upstreamVersion": "0.7.7",
   "author": "Danny Avila",
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
@@ -32,7 +32,7 @@
       "message": "Disable registration, if required, to prevent misuse."
     },
     "set-api-keys": {
-        "message": "To complete the installation, set your API keys in /app/data/env file."
+        "message": "Set API keys in /app/data/env file and restart the app."
     }
   },
   "optionalSso": true,
