@@ -49,5 +49,6 @@
     "https://screenshots.cloudron.io/ai.librechat.cloudronapp/librechat-01.png"
   ],
   "icon": "file://logo.png",
+  "contactEmail": "support@cloudron.io",
   "postInstallMessage": "file://POSTINSTALL.md"
 }
