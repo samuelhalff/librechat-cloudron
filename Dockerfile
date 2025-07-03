@@ -10,7 +10,6 @@ WORKDIR /app/code/librechat
 
 # renovate: datasource=github-releases depName=danny-avila/LibreChat versioning=semver extractVersion=^v(?<version>.+)$
 ARG LIBRECHAT_VERSION=v0.7.8
-
 RUN curl -L "https://github.com/danny-avila/LibreChat/archive/refs/tags/${LIBRECHAT_VERSION}.tar.gz" | tar -xz -C /app/code/librechat --strip-components 1 -f -
 
 ENV NODE_OPTIONS="--max-old-space-size=2048"
@@ -24,7 +23,47 @@ RUN rm -rf /app/code/librechat/client/public && \
     rm -rf /app/code/librechat/uploads && \
     rm -rf /app/code/librechat/data
 
+FROM base AS rag_api_builder
+
+
+RUN mkdir -p /app/code/rag_api
+
+WORKDIR /app/code/rag_api
+
+# https://github.com/danny-avila/rag_api/blob/main/Dockerfile.lite
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+    pandoc \
+    netcat-openbsd \
+    libglx-mesa0 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# renovate: datasource=github-releases depName=danny-avila/rag_api versioning=semver extractVersion=^v(?<version>.+)$
+ARG RAG_API_VERSION=v0.5.0
+RUN curl -L "https://github.com/danny-avila/rag_api/archive/refs/tags/${RAG_API_VERSION}.tar.gz" | tar -xz --strip-components 1 -C /app/code/rag_api
+
+ENV VENV_PATH="/app/code/venv"
+ENV PATH="$VENV_PATH/bin:$PATH"
+RUN mkdir -p $VENV_PATH && \
+    python3 -m venv $VENV_PATH && \
+    source $VENV_PATH/bin/activate
+
+RUN pip install --no-cache-dir -r requirements.lite.txt
+
+# Download standard NLTK data, to prevent unstructured from downloading packages at runtime
+ENV NLTK_DATA=/app/code/nltk_data
+RUN python -m nltk.downloader -d /app/code/nltk_data punkt_tab averaged_perceptron_tagger
+
+# Disable Unstructured analytics
+ENV SCARF_NO_ANALYTICS=true
+
+
 FROM base AS runner
+
+ENV VENV_PATH="/app/code/venv"
+ENV PATH="$VENV_PATH/bin:$PATH"
 
 # Install MeiliSearch
 RUN curl -L https://install.meilisearch.com | sh && \
@@ -32,6 +71,15 @@ RUN curl -L https://install.meilisearch.com | sh && \
     chmod +x /usr/local/bin/meilisearch
 
 COPY --from=librechat_builder --chown=cloudron:cloudron /app/code/librechat /app/code/librechat
+
+# NLTK data path
+ENV NLTK_DATA=/app/code/nltk_data
+# Disable Unstructured analytics
+ENV SCARF_NO_ANALYTICS=true
+
+COPY --from=rag_api_builder --chown=cloudron:cloudron ${VENV_PATH} ${VENV_PATH}
+COPY --from=rag_api_builder --chown=cloudron:cloudron /app/code/rag_api /app/code/rag_api
+COPY --from=rag_api_builder --chown=cloudron:cloudron /app/code/nltk_data /app/code/nltk_data
 
 # Setup symlinks for persistent and temporary data
 RUN ln -sf /app/data/public /app/code/librechat/client/public && \
