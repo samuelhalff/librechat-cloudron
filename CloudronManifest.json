@@ -2,7 +2,7 @@
   "id": "ai.librechat.cloudronapp",
   "version": "0.1.0",
   "title": "LibreChat",
-  "upstreamVersion": "0.7.7",
+  "upstreamVersion": "0.7.9-rc1",
   "author": "Danny Avila",
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
@@ -26,20 +26,24 @@
   },
   "checklist": {
     "register-admin": {
-        "message": "On the first visit, register yourself as an admin user."
+      "message": "On the first visit, register yourself as an admin user."
     },
     "disable-registration": {
       "message": "Disable registration, if required, to prevent misuse."
     },
     "set-api-keys": {
-        "message": "Set API keys in /app/data/env file and restart the app."
+      "message": "Set API keys in /app/data/env file and restart the app."
     }
   },
   "optionalSso": true,
   "manifestVersion": 2,
   "memoryLimit": 1073741824,
   "minBoxVersion": "8.1.0",
-  "tags": ["ai", "chat", "gpt"],
+  "tags": [
+    "ai",
+    "chat",
+    "gpt"
+  ],
   "mediaLinks": [
     "https://screenshots.cloudron.io/ai.librechat.cloudronapp/librechat-00.png",
     "https://screenshots.cloudron.io/ai.librechat.cloudronapp/librechat-01.png"
