@@ -3,12 +3,14 @@
   "version": "0.1.0",
   "title": "LibreChat",
   "upstreamVersion": "0.7.8",
-  "author": "Danny Avila <info@librechat.ai>",
+  "author": "Danny Avila",
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
-  "tagline": "Enhanced ChatGPT-compatible interface with AI model switching",
+  "tagline": "ChatGPT-like interface with model switching",
   "website": "https://github.com/danny-avila/LibreChat",
-  "documentationUrl": "https://www.librechat.ai/docs",
+  "documentationUrl": "https://docs.cloudron.io/apps/librechat/",
+  "forumUrl": "https://forum.cloudron.io/category/210/librechat",
+  "contactEmail": "support@cloudron.io",
   "healthCheckPath": "/health",
   "httpPort": 3080,
   "addons": {
@@ -38,6 +40,10 @@
   "memoryLimit": 1073741824,
   "minBoxVersion": "8.1.0",
   "tags": ["ai", "chat", "gpt"],
-  "icon": "logo.png",
+  "mediaLinks": [
+    "https://screenshots.cloudron.io/ai.librechat.cloudronapp/librechat-00.png",
+    "https://screenshots.cloudron.io/ai.librechat.cloudronapp/librechat-01.png"
+  ],
+  "icon": "file://logo.png",
   "postInstallMessage": "file://POSTINSTALL.md"
 }
