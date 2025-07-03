@@ -3,7 +3,10 @@
 set -eu
 
 echo "==> Creating directories"
-mkdir -p /app/data/{public,logs,uploads/temp,config,data,meili_data} /run/librechat /run/meili_data
+mkdir -p /app/data/{public,logs,uploads/temp,config,data,meili_data,rag_uploads} /run/librechat /run/meili_data
+
+# Activate virtual environment
+source /app/code/venv/bin/activate
 
 # If first run, generate config
 if [[ ! -f /app/data/env ]]; then cp /app/pkg/default.env /app/data/env; fi
@@ -43,11 +46,28 @@ DOMAIN_SERVER="https://${CLOUDRON_APP_DOMAIN}"
 
 MONGO_URI="mongodb://${CLOUDRON_MONGODB_USERNAME}:${CLOUDRON_MONGODB_PASSWORD}@${CLOUDRON_MONGODB_HOST}:${CLOUDRON_MONGODB_PORT}/${CLOUDRON_MONGODB_DATABASE}"
 
-DATABASE_URL="postgresql://${CLOUDRON_POSTGRESQL_USERNAME}:${CLOUDRON_POSTGRESQL_PASSWORD}@${CLOUDRON_POSTGRESQL_HOST}:${CLOUDRON_POSTGRESQL_PORT}/${CLOUDRON_POSTGRESQL_DATABASE}"
-
 SEARCH=true
 MEILI_HOST="http://localhost:7700"
 MEILI_NO_ANALYTICS=true
+
+RAG_API_URL="http://0.0.0.0:8000"
+
+# RAG API config
+# https://github.com/danny-avila/rag_api?tab=readme-ov-file#environment-variables
+RAG_HOST=0.0.0.0
+RAG_PORT=8000
+RAG_UPLOAD_DIR=/app/data/rag_uploads
+
+DATABASE_URL="postgresql://${CLOUDRON_POSTGRESQL_USERNAME}:${CLOUDRON_POSTGRESQL_PASSWORD}@${CLOUDRON_POSTGRESQL_HOST}:${CLOUDRON_POSTGRESQL_PORT}/${CLOUDRON_POSTGRESQL_DATABASE}"
+VECTOR_DB_TYPE=pgvector
+POSTGRES_DB="${CLOUDRON_POSTGRESQL_DATABASE}"
+POSTGRES_USER="${CLOUDRON_POSTGRESQL_USERNAME}"
+POSTGRES_PASSWORD="${CLOUDRON_POSTGRESQL_PASSWORD}"
+DB_HOST="${CLOUDRON_POSTGRESQL_HOST}"
+DB_PORT="${CLOUDRON_POSTGRESQL_PORT}"
+
+# The name of the collection in the vector store.
+COLLECTION_NAME=librechat
 
 EOF
 cat /app/data/secrets.env >> /run/librechat/env
