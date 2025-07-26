@@ -8,7 +8,7 @@
   "changelog": "file://CHANGELOG.md",
   "tagline": "ChatGPT-like interface with model switching",
   "website": "https://github.com/danny-avila/LibreChat",
-  "documentationUrl": "https://docs.cloudron.io/apps/librechat/",
+  "documentationUrl": "https://docs.cloudron.io/packages/librechat/",
   "forumUrl": "https://forum.cloudron.io/category/210/librechat",
   "contactEmail": "support@cloudron.io",
   "healthCheckPath": "/health",
