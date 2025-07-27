@@ -18,3 +18,6 @@
 * **Security Enhancements** - Additional rate limiting, permission validations, and fixes for several CVEs
 * **Expanded Configuration** - Major update with new OCR providers (Azure/Vertex AI), Titling Customization, **[and more.](https://www.librechat.ai/changelog)**
 
+[0.3.0]
+* Updated doc url fix https://forum.cloudron.io/topic/14121/link-to-documentation-is-404
+
