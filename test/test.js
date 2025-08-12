@@ -194,7 +194,7 @@ describe('Application life cycle test', function () {
         execSync(`cloudron uninstall --app ${app.id}`, EXEC_ARGS);
     });
 
-/*
+
     // test update
     it('can install app for update', async function () {
         execSync(`cloudron install --appstore-id ai.librechat.cloudronapp --location ${LOCATION}`, EXEC_ARGS);
@@ -207,18 +207,17 @@ describe('Application life cycle test', function () {
     it('can logout', logout);
     it('can login via OIDC', loginOIDC.bind(null, USERNAME, PASSWORD, true));
     it('can logout', logout);
+
     it('can update', function () { execSync(`cloudron update --app ${app.id}`, EXEC_ARGS); });
 
     it('can admin login', login.bind(null, adminEmail, adminPassword, false));
-    it('can get the main page', getMainPage);
     it('can logout', logout);
     it('can login via OIDC', loginOIDC.bind(null, USERNAME, PASSWORD, true));
-    it('can get the main page', getMainPage);
     it('can logout', logout);
 
     it('uninstall app', async function () {
         await browser.get('about:blank');
         execSync(`cloudron uninstall --app ${app.id}`, EXEC_ARGS);
     });
-*/
+
 });
