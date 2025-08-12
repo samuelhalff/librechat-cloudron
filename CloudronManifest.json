@@ -1,6 +1,6 @@
 {
   "id": "ai.librechat.cloudronapp",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "title": "LibreChat",
   "upstreamVersion": "0.7.9",
   "author": "Danny Avila",
@@ -49,6 +49,5 @@
     "https://screenshots.cloudron.io/ai.librechat.cloudronapp/librechat-01.png"
   ],
   "icon": "file://logo.png",
-  "contactEmail": "support@cloudron.io",
   "postInstallMessage": "file://POSTINSTALL.md"
 }

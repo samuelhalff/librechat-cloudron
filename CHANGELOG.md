@@ -21,3 +21,6 @@
 [0.3.0]
 * Updated doc url fix https://forum.cloudron.io/topic/14121/link-to-documentation-is-404
 
+[0.4.0]
+* Integrate RAG API
+
