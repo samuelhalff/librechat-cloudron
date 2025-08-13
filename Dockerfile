@@ -42,7 +42,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 # renovate: datasource=github-releases depName=danny-avila/rag_api versioning=semver extractVersion=^v(?<version>.+)$
-ARG RAG_API_VERSION=v0.5.0
+ARG RAG_API_VERSION=0.6.0
 RUN curl -L "https://github.com/danny-avila/rag_api/archive/refs/tags/${RAG_API_VERSION}.tar.gz" | tar -xz --strip-components 1 -C /app/code/rag_api
 
 ENV VENV_PATH="/app/code/venv"
