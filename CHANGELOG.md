@@ -24,3 +24,6 @@
 [0.4.0]
 * Integrate RAG API
 
+[0.5.0]
+* Update rag_api to 0.6.0
+
