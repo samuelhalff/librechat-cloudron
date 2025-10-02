@@ -41,3 +41,6 @@
 * Native web search integration for OpenRouter
 * MongoDB connection pool configuration options
 
+[1.0.0]
+* Initial stable release
+
