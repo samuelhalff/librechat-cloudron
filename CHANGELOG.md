@@ -27,3 +27,17 @@
 [0.5.0]
 * Update rag_api to 0.6.0
 
+[0.6.0]
+* Update LibreChat to 0.8.0
+* [Full Changelog](https://github.com/danny-avila/LibreChat/releases/tag/v0.8.0)
+* Granular Permissions System
+* Agent Marketplace with Advanced Sharing
+* GPT-5 support with token limits, rates, reasoning capabilities, and verbosity parameter
+* Claude Sonnet 4.5 Support, Updated Context & Pricing for latest frontier models from DeepSeek & Gemini
+* Subdirectory hosting support
+* MCP Compatibility & Scaling Improvements
+* App-wide Performance & Reliability Improvements
+* Additional Configurations for Helm chart
+* Native web search integration for OpenRouter
+* MongoDB connection pool configuration options
+
