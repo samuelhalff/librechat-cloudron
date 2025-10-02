@@ -21,6 +21,7 @@ RUN npm install --no-audit && \
 
 RUN rm -rf /app/code/librechat/client/public && \
     rm -rf /app/code/librechat/api/logs && \
+    rm -rf /app/code/librechat/logs && \
     rm -rf /app/code/librechat/uploads && \
     rm -rf /app/code/librechat/data
 
@@ -85,6 +86,7 @@ COPY --from=rag_api_builder --chown=cloudron:cloudron /app/code/nltk_data /app/c
 # Setup symlinks for persistent and temporary data
 RUN ln -sf /app/data/public /app/code/librechat/client/public && \
     ln -sf /app/data/logs /app/code/librechat/api/logs && \
+    ln -sf /app/data/logs /app/code/librechat/logs && \
     ln -sf /app/data/data /app/code/librechat/data && \
     ln -sf /app/data/uploads /app/code/librechat/uploads && \
     ln -sf /app/data/librechat.yaml /app/code/librechat/librechat.yaml
