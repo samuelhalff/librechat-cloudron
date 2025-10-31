@@ -103,6 +103,17 @@ fi
 cat /app/data/env >> /run/librechat/env
 set -o allexport && source /run/librechat/env && set +o allexport
 
+# Check meilisearch DB version and cleanup if missmatch
+MEILISEARCH_VERSION=$(meilisearch --version | sed -n "s/meilisearch //p")
+if [[ -f "/app/data/meili_data/VERSION" ]]; then
+    DB_VERSION=$(cat /app/data/meili_data/VERSION)
+    if [[ $MEILISEARCH_VERSION != $DB_VERSION ]]; then
+        echo "==> Meilisearch DB version missmatch: ${MEILISEARCH_VERSION} vs ${DB_VERSION}"
+        echo "==> Cleanup Meilisearch DB"
+        rm -rf /app/data/meili_data/*
+    fi
+fi
+
 echo "==> Changing permissions"
 chown -R cloudron:cloudron /app/data /run/librechat /run/meili_data
 
