@@ -44,3 +44,6 @@
 [1.0.0]
 * Initial stable release
 
+[1.0.1]
+* Add check for meilisearch db version mismatch and cleanup on startup
+
