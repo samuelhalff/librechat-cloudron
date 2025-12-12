@@ -9,7 +9,7 @@ RUN mkdir -p /app/code/librechat
 WORKDIR /app/code/librechat
 
 # renovate: datasource=github-releases depName=danny-avila/LibreChat versioning=semver extractVersion=^v(?<version>[^-]+)$
-ARG LIBRECHAT_VERSION=0.8.0
+ARG LIBRECHAT_VERSION=0.8.1
 
 RUN curl -L "https://github.com/danny-avila/LibreChat/archive/refs/tags/v${LIBRECHAT_VERSION}.tar.gz" | tar -xz -C /app/code/librechat --strip-components 1 -f -
 
