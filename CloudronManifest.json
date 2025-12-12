@@ -2,7 +2,7 @@
   "id": "ai.librechat.cloudronapp",
   "version": "1.0.1",
   "title": "LibreChat",
-  "upstreamVersion": "0.8.0",
+  "upstreamVersion": "0.8.1",
   "author": "Danny Avila",
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
