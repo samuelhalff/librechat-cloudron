@@ -47,3 +47,17 @@
 [1.0.1]
 * Add check for meilisearch db version mismatch and cleanup on startup
 
+[1.0.2]
+* Update LibreChat to 0.8.1
+* [Full Changelog](https://github.com/danny-avila/LibreChat/releases/tag/v0.8.1)
+* Support for the latest AI models including Gemini 3, GPT-5.1, Grok 4, Claude Opus/Haiku 4.5, and Zhipu AI GLM family, with comprehensive pricing and context window configurations.
+* Files can now be directly uploaded to and handled by supported providers, removing the need for intermediate OCR and other multimodal processing steps.
+* Artifacts have been improved with version control capabilities, better UI interactions and rendering support, and can now be viewed within shared conversations.
+* Agents can now be configured to transfer control of conversations to other specialist agents when specific expertise is needed.
+* Langfuse Tracing support
+* Helicone AI Gateway integration
+* Bedrock Prompt Caching support
+* Screens are now prevented from sleeping during response generation
+* File names can now be used as context for Anthropic document uploads
+* Distributed Leader Election with Redis for multi-server-instance coordination within cluster deployments
+
